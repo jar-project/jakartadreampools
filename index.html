@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jakarta Dream Pools - Jasa Perawatan Kolam Renang Jabodetabek</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Dosis:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --sapphire: #0F3A7D;
+            --sapphire-dark: #052847;
+            --sapphire-light: #1B5AAA;
+            --rose-gold: #C4856A;
+            --rose-gold-dark: #A86B54;
+            --rose-gold-light: #D9A489;
+            --sky-blue: #B0E0E6;
+            --white: #FFFFFF;
+            --cream: #F3F7FC;
+            --paper: #F7FAFD;
+            --ink: #0A1F3F;
+            --muted: #5A7A8F;
+            --line: #D5E3F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Dosis', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 90%, rgba(176, 224, 230, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(15, 58, 125, 0.06) 0%, transparent 40%);
+        }
+
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(247, 250, 253, 0.98);
+            backdrop-filter: blur(12px);
+            border-bottom: 3px solid var(--rose-gold);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        header.scrolled {
+            box-shadow: 0 8px 32px rgba(196, 133, 106, 0.15);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: inline-flex;
+            max-width: 140px;
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: color 0.3s ease;
+            letter-spacing: -0.2px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        nav a:hover {
+            color: var(--sapphire);
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(9px, 9px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* MAIN */
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 5.5rem 0;
+            background: linear-gradient(135deg, var(--sapphire) 0%, var(--sapphire-dark) 50%, #031B3D 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -50px;
+            width: 500px;
+            height: 500px;
+            background: rgba(176, 224, 230, 0.08);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(212, 165, 133, 0.06);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .kicker {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--sky-blue);
+            margin-bottom: 1rem;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.95rem 1.8rem;
+            border-radius: 19px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            letter-spacing: -0.2px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .btn i {
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--rose-gold);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--rose-gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(196, 133, 106, 0.4);
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--sapphire);
+            border: 2px solid var(--white);
+        }
+
+        .btn-white:hover {
+            background: var(--cream);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-lg {
+            padding: 1.1rem 2.2rem;
+            font-size: 1rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 19px;
+            border: 3px solid var(--rose-gold);
+            box-shadow: 0 24px 64px rgba(15, 58, 125, 0.25);
+        }
+
+        /* SERVICES SECTION */
+        section#layanan {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--sapphire-dark);
+            margin-top: 0.5rem;
+            letter-spacing: -0.8px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .section-header .subtitle {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-top: 0.75rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--cream) 0%, rgba(176, 224, 230, 0.07) 100%);
+            padding: 2.5rem 2rem;
+            border-radius: 19px;
+            border: 2px solid var(--line);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sapphire), var(--rose-gold));
+            border-radius: 19px 19px 0 0;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(15, 58, 125, 0.12);
+            border-color: var(--rose-gold);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--sapphire), var(--sapphire-dark));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--rose-gold-light);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ABOUT SECTION */
+        section#tentang {
+            padding: 5rem 0;
+            background: var(--cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 19px;
+            border: 3px solid var(--sapphire);
+            overflow: hidden;
+            box-shadow: 0 20px 56px rgba(15, 58, 125, 0.15);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .about-content h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--sapphire-dark);
+            margin-bottom: 1.5rem;
+            margin-top: 0.5rem;
+            letter-spacing: -0.5px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .features li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .features li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            font-size: 1rem;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--sapphire), var(--sapphire-dark));
+            border-radius: 19px;
+            text-align: center;
+            color: var(--white);
+            border: 3px solid var(--rose-gold);
+        }
+
+        .stat-num {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        /* WHY CHOOSE US SECTION */
+        section#mengapa {
+            padding: 5rem 0;
+            background: var(--paper);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .why-content h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--sapphire-dark);
+            margin-bottom: 1.5rem;
+            margin-top: 0.5rem;
+            letter-spacing: -0.5px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .why-content p {
+            color: var(--muted);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .why-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .why-item {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .why-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-dark));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .why-item h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.2px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .why-item p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .why-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 19px;
+            border: 3px solid var(--sapphire);
+            box-shadow: 0 20px 56px rgba(15, 58, 125, 0.15);
+        }
+
+        /* TESTIMONIALS SECTION */
+        section#testimoni {
+            padding: 5rem 0;
+            background: var(--cream);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 19px;
+            border: 2px solid var(--line);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--rose-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(196, 133, 106, 0.1);
+        }
+
+        .testi-stars {
+            color: #FFD700;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .testi-stars i {
+            font-size: 0.9rem;
+        }
+
+        .testi-text {
+            color: var(--muted);
+            font-style: italic;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .testi-author {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .testi-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--sapphire), var(--rose-gold));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1rem;
+            flex-shrink: 0;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .testi-author strong {
+            display: block;
+            color: var(--ink);
+            margin-bottom: 0.2rem;
+            font-size: 0.95rem;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .testi-author small {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        /* PROCESS SECTION */
+        section#proses {
+            padding: 5rem 0;
+            background: var(--paper);
+        }
+
+        .process-timeline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--sapphire), var(--sapphire-dark));
+            color: var(--sky-blue);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin: 0 auto 1.2rem;
+            border: 3px solid var(--rose-gold);
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .process-step h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.2px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .process-arrow {
+            font-size: 1.8rem;
+            color: var(--sapphire);
+            flex-shrink: 0;
+            opacity: 0.6;
+            display: none;
+        }
+
+        /* CONTACT SECTION */
+        section#kontak {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--sapphire) 0%, var(--sapphire-dark) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section#kontak::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(176, 224, 230, 0.1);
+            border-radius: 50%;
+        }
+
+        section#kontak::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(212, 165, 133, 0.08);
+            border-radius: 50%;
+        }
+
+        .contact-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-inner h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-top: 0.5rem;
+            letter-spacing: -0.8px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .contact-inner > p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            max-width: 650px;
+        }
+
+        .contact-btns {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--ink);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3.5rem 0 2rem;
+        }
+
+        .foot-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .foot-brand {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .fb-logo {
+            display: inline-flex;
+            margin-bottom: 1.5rem;
+            max-width: 140px;
+        }
+
+        .fb-logo img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .foot-tagline {
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: var(--white);
+            letter-spacing: -0.3px;
+            font-size: 1.05rem;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .foot-brand p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .foot-h {
+            font-weight: 800;
+            color: var(--rose-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-family: 'Questrial', sans-serif;
+        }
+
+        .foot-links,
+        .foot-contact {
+            list-style: none;
+        }
+
+        .foot-links li,
+        .foot-contact li {
+            margin-bottom: 0.75rem;
+        }
+
+        .foot-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .foot-links a:hover {
+            color: var(--rose-gold);
+        }
+
+        .foot-contact {
+            font-size: 0.9rem;
+        }
+
+        .foot-contact li {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .fi {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            color: var(--rose-gold);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .fi i {
+            font-size: 16px;
+        }
+
+        .foot-contact small {
+            display: block;
+            opacity: 0.7;
+            font-size: 0.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .foot-contact a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .foot-map {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .foot-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .copy {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* FAB BUTTON */
+        .fab-btn {
+            position: fixed !important;
+            bottom: 2rem !important;
+            right: 2rem !important;
+            width: 60px !important;
+            height: 60px !important;
+            background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-dark)) !important;
+            color: var(--white) !important;
+            border-radius: 19px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-decoration: none !important;
+            box-shadow: 0 12px 40px rgba(196, 133, 106, 0.4) !important;
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+            z-index: 9999 !important;
+            pointer-events: auto !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            left: auto !important;
+            top: auto !important;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.12) !important;
+            box-shadow: 0 16px 48px rgba(196, 133, 106, 0.5) !important;
+        }
+
+        .fab-btn i {
+            font-size: 26px !important;
+            pointer-events: none;
+        }
+
+        /* REVEAL ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fab-btn {
+            opacity: 1 !important;
+            transform: none !important;
+            visibility: visible !important;
+        }
+
+        .reveal.s1 { transition-delay: 0.1s; }
+        .reveal.s2 { transition-delay: 0.2s; }
+        .reveal.s3 { transition-delay: 0.3s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .wrap { padding: 0 1.5rem; }
+
+            .hamburger { display: flex; }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--paper);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                border-bottom: 2px solid var(--line);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            nav.open { max-height: 320px; }
+
+            nav a {
+                padding: 0.75rem 2rem;
+                border-bottom: 1px solid var(--line);
+            }
+
+            nav a:hover {
+                background: var(--cream);
+                color: var(--sapphire);
+            }
+
+            .hero-inner, .about-grid, .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 { font-size: 2.2rem; }
+            .hero img { height: 350px; }
+            .section-header h2 { font-size: 1.8rem; }
+            .about-content h2, .why-content h2 { font-size: 1.6rem; }
+            .stats-grid, .why-list { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .contact-btns { flex-direction: column; }
+            .btn { width: 100%; }
+            .process-timeline { flex-direction: column; gap: 1rem; }
+            .process-arrow { display: block; transform: rotate(90deg); }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding: 3.5rem 0; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero-desc { font-size: 1rem; }
+            .hero-cta { flex-direction: column; gap: 1rem; }
+            .section-header h2 { font-size: 1.6rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .fab-btn {
+                width: 52px !important;
+                height: 52px !important;
+                bottom: 1.5rem !important;
+                right: 1.5rem !important;
+            }
+            .fab-btn i { font-size: 22px !important; }
+            .process-timeline { gap: 0.5rem; }
+            .process-arrow { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <header id="nav">
+        <div class="wrap nav-inner">
+            <div class="logo-box"><img src="logo.png" alt="Jakarta Dream Pools"></div>
+            <nav id="navMenu">
+                <a href="#home">Beranda</a>
+                <a href="#layanan">Layanan</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="wrap hero-inner">
+                <div>
+                    <span class="kicker reveal">Aspirational Luxury</span>
+                    <h1 class="reveal s1">Jakarta Dream Pools - Jasa Perawatan Kolam Impian Anda</h1>
+                    <p class="hero-desc reveal s2">Jakarta Dream Pools menghadirkan layanan perawatan kolam renang terpadu di seluruh Jabodetabek. Dari perawatan rutin, pembersihan, renovasi kolam, hingga penjualan alat berkualitas untuk mewujudkan kolam impian Anda.</p>
+                    <div class="hero-cta reveal s3">
+                        <a href="https://wa.me/+6282331758200?text=Halo%20Jakarta%20Dream%20Pools%2C%20saya%20tertarik%20jasa%20perawatan%20kolam" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                            <i class="fab fa-whatsapp"></i>
+                            Hubungi Kami
+                        </a>
+                        <a href="#layanan" class="btn btn-white btn-lg">Lihat Layanan</a>
+                    </div>
+                </div>
+                <div class="reveal s1">
+                    <img src="image (1).png" alt="Jasa Perawatan Kolam Dream Pools">
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="layanan">
+            <div class="wrap">
+                <div class="section-header reveal">
+                    <span class="kicker">Layanan</span>
+                    <h2 class="reveal s1">Layanan Kolam Lengkap</h2>
+                    <p class="subtitle reveal s2">Solusi terpadu untuk mewujudkan kolam renang impian Anda di Jabodetabek</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <div class="service-icon"><i class="fas fa-water"></i></div>
+                        <h3>Perawatan Kolam Renang</h3>
+                        <p>Perawatan rutin kolam dengan sistem profesional untuk hasil air jernih dan sehat sepanjang waktu.</p>
+                    </div>
+
+                    <div class="service-card reveal s1">
+                        <div class="service-icon"><i class="fas fa-broom"></i></div>
+                        <h3>Pembersihan Kolam</h3>
+                        <p>Pembersihan menyeluruh kolam dari permukaan hingga dasar dengan hasil sempurna dan higienis.</p>
+                    </div>
+
+                    <div class="service-card reveal s2">
+                        <div class="service-icon"><i class="fas fa-hammer"></i></div>
+                        <h3>Renovasi Kolam</h3>
+                        <p>Renovasi dan perbaikan kolam renang dengan desain modern untuk kolam impian Anda yang sempurna.</p>
+                    </div>
+
+                    <div class="service-card reveal">
+                        <div class="service-icon"><i class="fas fa-shopping-bag"></i></div>
+                        <h3>Jual Peralatan Kolam</h3>
+                        <p>Penyediaan peralatan kolam renang berkualitas tinggi dengan harga kompetitif dan terjangkau untuk semua.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="tentang">
+            <div class="wrap">
+                <div class="about-grid">
+                    <div class="about-img reveal">
+                        <img src="image (2).png" alt="Jakarta Dream Pools Service">
+                    </div>
+                    <div class="about-content reveal s1">
+                        <span class="kicker">Tentang Kami</span>
+                        <h2>Jakarta Dream Pools</h2>
+                        <p>Jakarta Dream Pools adalah layanan perawatan kolam renang terpercaya yang melayani seluruh wilayah Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi). Kami berkomitmen mewujudkan kolam impian Anda dengan layanan profesional, berkualitas, dan terjangkau untuk semua segmen masyarakat.</p>
+
+                        <ul class="features">
+                            <li>Melayani seluruh Jabodetabek dengan jangkauan luas</li>
+                            <li>Tim profesional berpengalaman dan terlatih</li>
+                            <li>Peralatan modern dan bahan berkualitas terbaik</li>
+                            <li>Layanan responsif dan customer service terpercaya</li>
+                            <li>Harga kompetitif dan transparan tanpa biaya tersembunyi</li>
+                        </ul>
+
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-num">121+</div>
+                                <div class="stat-label">Proyek</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-num">356</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-num">800+</div>
+                                <div class="stat-label">Pelanggan Puas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section id="mengapa">
+            <div class="wrap">
+                <div class="why-grid">
+                    <div class="why-content reveal">
+                        <span class="kicker">Keunggulan</span>
+                        <h2>Mengapa Memilih Jakarta Dream Pools?</h2>
+                        <p>Jakarta Dream Pools adalah pilihan terbaik untuk perawatan kolam di Jabodetabek dengan layanan profesional, jangkauan luas, harga terjangkau, dan kepuasan pelanggan sebagai prioritas utama kami.</p>
+                        
+                        <div class="why-list">
+                            <div class="why-item reveal s1">
+                                <div class="why-icon">🌐</div>
+                                <div>
+                                    <h4>Jangkauan Luas</h4>
+                                    <p>Melayani seluruh Jabodetabek</p>
+                                </div>
+                            </div>
+                            <div class="why-item reveal s2">
+                                <div class="why-icon">✓</div>
+                                <div>
+                                    <h4>Profesional Terlatih</h4>
+                                    <p>Tim berpengalaman bertahun-tahun</p>
+                                </div>
+                            </div>
+                            <div class="why-item reveal s3">
+                                <div class="why-icon">💰</div>
+                                <div>
+                                    <h4>Harga Terjangkau</h4>
+                                    <p>Kompetitif untuk semua segmen</p>
+                                </div>
+                            </div>
+                            <div class="why-item reveal">
+                                <div class="why-icon">⭐</div>
+                                <div>
+                                    <h4>Hasil Terjamin</h4>
+                                    <p>Kepuasan pelanggan terjamin</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="why-image reveal s1">
+                        <img src="image (3).png" alt="Hasil Kerja Jakarta Dream Pools">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimoni">
+            <div class="wrap">
+                <div class="section-header reveal">
+                    <span class="kicker">Testimoni</span>
+                    <h2 class="reveal s1">Pelanggan Puas</h2>
+                    <p class="subtitle reveal s2">Testimoni dari pelanggan Jabodetabek yang telah mewujudkan kolam impian mereka</p>
+                </div>
+
+                <div class="testimonials-grid reveal">
+                    <div class="testimonial-card reveal">
+                        <div class="testi-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testi-text">"Jakarta Dream Pools memberikan layanan perawatan kolam yang luar biasa. Kolam kami jadi lebih indah dan terjaga. Tim mereka profesional, responsif, dan harganya sangat terjangkau. Sangat recommended!"</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar">HS</div>
+                            <div>
+                                <strong>Hendra Sutrisno</strong>
+                                <small>Pemilik Rumah Jakarta Selatan</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card reveal s1">
+                        <div class="testi-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testi-text">"Renovasi kolam kami di Depok ditangani dengan sangat baik oleh Jakarta Dream Pools. Mereka mengerjakan dengan detail dan profesional. Hasilnya melebihi ekspektasi kami. Terima kasih!"</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar">NP</div>
+                            <div>
+                                <strong>Nur Pratama</strong>
+                                <small>Pemilik Villa Depok</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card reveal s2">
+                        <div class="testi-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testi-text">"Perawatan rutin kolam kami dengan Jakarta Dream Pools sangat memuaskan. Air selalu jernih, kolam selalu bersih, dan layanan responsif. Ini adalah mitra terpercaya kami untuk kolam impian!"</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar">EM</div>
+                            <div>
+                                <strong>Eka Maharani</strong>
+                                <small>Pemilik Kolam Bogor</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section id="proses">
+            <div class="wrap">
+                <div class="section-header reveal">
+                    <span class="kicker">Proses</span>
+                    <h2 class="reveal s1">Cara Kami Bekerja</h2>
+                    <p class="subtitle reveal s2">Prosedur sistematis untuk mewujudkan kolam impian Anda</p>
+                </div>
+
+                <div class="process-timeline reveal">
+                    <div class="process-step reveal">
+                        <div class="step-number">1</div>
+                        <h3>Hubungi Kami</h3>
+                        <p>Hubungi Jakarta Dream Pools via WhatsApp untuk konsultasi gratis dan info layanan</p>
+                    </div>
+                    <div class="process-arrow reveal s1">→</div>
+                    <div class="process-step reveal s1">
+                        <div class="step-number">2</div>
+                        <h3>Survei & Konsultasi</h3>
+                        <p>Tim datang survei lokasi dan konsultasi kebutuhan kolam impian Anda secara detail</p>
+                    </div>
+                    <div class="process-arrow reveal s2">→</div>
+                    <div class="process-step reveal s2">
+                        <div class="step-number">3</div>
+                        <h3>Penawaran Transparan</h3>
+                        <p>Kami berikan penawaran harga jelas dan transparansi lengkap tanpa biaya tersembunyi</p>
+                    </div>
+                    <div class="process-arrow reveal s3">→</div>
+                    <div class="process-step reveal s3">
+                        <div class="step-number">4</div>
+                        <h3>Eksekusi Profesional</h3>
+                        <p>Pelaksanaan layanan profesional dengan hasil sempurna untuk kolam impian Anda</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="kontak">
+            <div class="wrap contact-inner">
+                <span class="kicker reveal">Hubungi Kami</span>
+                <h2 class="reveal s1">Wujudkan Kolam Impian Anda</h2>
+                <p class="reveal s2">Hubungi Jakarta Dream Pools sekarang untuk perawatan kolam di Jabodetabek. Tim profesional kami siap membantu mewujudkan kolam impian Anda dengan layanan terbaik dan harga terjangkau untuk kepuasan Anda!</p>
+                <div class="contact-btns reveal s3">
+                    <a href="https://wa.me/+6282331758200?text=Halo%20Jakarta%20Dream%20Pools%2C%20saya%20tertarik%20jasa%20perawatan%20kolam" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                        <i class="fab fa-whatsapp"></i>
+                        Hubungi Sekarang
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <div class="fb-logo"><img src="logo-white.png" alt="Jakarta Dream Pools"></div>
+                    <div class="foot-tagline">Wujudkan Kolam Impian Anda</div>
+                    <p>Jakarta Dream Pools — Jasa perawatan kolam renang terpercaya di Jabodetabek dengan layanan lengkap, tim profesional, harga terjangkau, dan kepuasan pelanggan sebagai prioritas utama kami.</p>
+                </div>
+
+                <div>
+                    <div class="foot-h">Kontak</div>
+                    <ul class="foot-contact">
+                        <li><span class="fi"><i class="fab fa-whatsapp"></i></span><span><small>WhatsApp</small><a href="https://wa.me/+6282331758200" target="_blank" rel="noopener">+62 823-3175-8200</a></span></li>
+                        <li><span class="fi"><i class="fas fa-envelope"></i></span><span><small>Email</small><a href="mailto:info@dreampool.com">info@dreampool.com</a></span></li>
+                        <li><span class="fi"><i class="fas fa-map-marker-alt"></i></span><span><small>Lokasi</small><span class="v">Jabodetabek</span></span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="foot-h">Menu</div>
+                    <ul class="foot-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#layanan">Layanan</a></li>
+                        <li><a href="#tentang">Tentang</a></li>
+                        <li><a href="#kontak">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="foot-h">Lokasi</div>
+                    <div class="foot-map">
+                        <iframe src="https://www.google.com/maps?q=Jabodetabek&output=embed" title="Lokasi Jabodetabek" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copy">
+                Copyright &copy; <span id="year">2026</span> Jakarta Dream Pools. Semua Hak Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- FAB -->
+    <a href="https://wa.me/+6282331758200?text=Halo%20Jakarta%20Dream%20Pools%2C%20saya%20tertarik%20jasa%20perawatan%20kolam" target="_blank" rel="noopener" class="fab-btn" aria-label="Chat WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        (function(){
+            var nav = document.getElementById('nav');
+            var onScroll = function(){
+                nav.classList.toggle('scrolled', window.scrollY > 8);
+            };
+            onScroll();
+            window.addEventListener('scroll', onScroll, {passive: true});
+
+            var els = document.querySelectorAll('.reveal');
+            if('IntersectionObserver' in window){
+                var io = new IntersectionObserver(function(en){
+                    en.forEach(function(e){
+                        if(e.isIntersecting && !e.target.classList.contains('fab-btn')){
+                            e.target.classList.add('in');
+                            io.unobserve(e.target);
+                        }
+                    });
+                }, {threshold: 0.12, rootMargin: '0px 0px -60px 0px'});
+                els.forEach(function(el){if(!el.classList.contains('fab-btn')){io.observe(el);}});
+            } else {
+                els.forEach(function(el){if(!el.classList.contains('fab-btn')){el.classList.add('in');}});
+            }
+
+            // Hamburger Menu Toggle
+            var hamburger = document.getElementById('hamburger');
+            var navMenu = document.getElementById('navMenu');
+            if(hamburger && navMenu){
+                hamburger.addEventListener('click', function(){
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('open');
+                });
+                navMenu.querySelectorAll('a').forEach(function(link){
+                    link.addEventListener('click', function(){
+                        hamburger.classList.remove('active');
+                        navMenu.classList.remove('open');
+                    });
+                });
+            }
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+        })();
+    </script>
+</body>
+</html>
